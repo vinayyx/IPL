@@ -17,7 +17,7 @@ const match = {
 
 export default function MatchCard() {
   return (
-    <div className="w-full max-w-4xl mx-auto px-4">
+    <div className="w-full mx-auto ">
 
       <div
         className="w-full rounded-xl overflow-hidden transition-all duration-200 hover:shadow-[0_0_25px_rgba(26,143,255,0.18)]"
