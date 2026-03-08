@@ -2,13 +2,17 @@ import { useState, useEffect } from "react";
 import { Menu, X, LogIn, UserPlus } from "lucide-react";
 
 const navLinks = [
-  { label: "Todays Matches", href: "#" , live: true },
-  { label: "Upcoming Matches", href: "#",  },
-  
+  { label: "Todays Matches", href: "#", live: true },
+  { label: "Upcoming Matches", href: "#" },
 ];
 
 const IndiaFlag = ({ size = 22 }) => (
-  <svg width={size} height={size} viewBox="0 0 22 22" className="rounded-full border border-white/20">
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 22 22"
+    className="rounded-full border border-white/20"
+  >
     <clipPath id="fc">
       <circle cx="11" cy="11" r="11" />
     </clipPath>
@@ -16,14 +20,20 @@ const IndiaFlag = ({ size = 22 }) => (
       <rect width="22" height="7.33" fill="#FF9933" />
       <rect y="7.33" width="22" height="7.33" fill="#fff" />
       <rect y="14.67" width="22" height="7.33" fill="#138808" />
-      <circle cx="11" cy="11" r="2.5" fill="none" stroke="#000080" strokeWidth="0.6" />
+      <circle
+        cx="11"
+        cy="11"
+        r="2.5"
+        fill="none"
+        stroke="#000080"
+        strokeWidth="0.6"
+      />
       <circle cx="11" cy="11" r="0.5" fill="#000080" />
     </g>
   </svg>
 );
 
 export default function Navbar() {
-
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -35,17 +45,14 @@ export default function Navbar() {
 
   return (
     <div className=" bg-[#080c14]">
-
       <nav
-        className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
           scrolled ? "shadow-[0_4px_30px_rgba(0,0,0,0.7)]" : ""
         }`}
         style={{ background: "#0a0e18" }}
       >
-
         {/* Navbar Content */}
         <div className="flex items-center h-[56px] px-4 lg:px-6 max-w-[1400px] mx-auto">
-
           {/* Logo */}
           <a href="#" className="flex items-center gap-2 mr-4">
             <IndiaFlag size={22} />
@@ -81,7 +88,6 @@ export default function Navbar() {
 
           {/* Right Side */}
           <div className="flex items-center gap-2 ml-auto">
-
             {/* Login */}
             <a
               href="#"
@@ -115,14 +121,12 @@ export default function Navbar() {
             >
               {menuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
-
           </div>
         </div>
 
         {/* Mobile Menu */}
         {menuOpen && (
           <div className="lg:hidden bg-[#060a10] border-t border-white/10">
-
             <ul className="flex flex-col">
               {navLinks.map((link) => (
                 <li key={link.label}>
@@ -136,7 +140,6 @@ export default function Navbar() {
                 </li>
               ))}
             </ul>
-
           </div>
         )}
       </nav>
